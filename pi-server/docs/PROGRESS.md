@@ -20,6 +20,13 @@
   (~1.6 MB) in a 4 s capture.
 - The camera section of `README.md` now documents the `rpicam-vid` bridge and
   its three endpoints instead of `ustreamer`.
+- Session 2026-11-07: working tree clean on branch `design`, latest commit
+  `e3450b2 chore: add pi operations subagent`. No work was started; the
+  session stopped for approval before the first next step.
+- `docs/SPEC.md` is still the unfilled template: there are no approved
+  requirements, so new feature work is blocked until the user fills it in.
+  Existing features predate the spec and have no written requirements.
+- `docs/DECISIONS.md` has no entries yet.
 
 ## In progress
 - (none)
@@ -30,6 +37,8 @@
 2. Keep `systemd/Caddyfile` in sync with the deployed Caddyfile; the live host
    also serves `4l3a.hazardous-editorial.net`, which is absent from the copy in
    this repository.
+3. Fill `docs/SPEC.md` with user-approved requirements (goal, requirements,
+   API table, non-goals) so further feature work has an authoritative source.
 
 ## Known issues
 - The camera bridge only implements `GET`; `HEAD` on any camera endpoint
