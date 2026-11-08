@@ -23,6 +23,13 @@
 - Session 2026-11-07: working tree clean on branch `design`, latest commit
   `e3450b2 chore: add pi operations subagent`. No work was started; the
   session stopped for approval before the first next step.
+- Session 2026-11-09: front page rebuilt as a monochrome newspaper: big
+  scrolling "Hazardous Editorial" masthead ticker, dateline bar, lead story
+  plus three briefs. Added `workshop.html`, `risoprint.html`,
+  `last-news.html`, and `edition.html` (linked from the front page, with
+  example copy). `game.html` was restyled to the same newspaper system; all
+  element IDs used by `app.js` are unchanged and no JavaScript changed.
+  The Pi service check was skipped because this session worked offline.
 - `docs/SPEC.md` is still the unfilled template: there are no approved
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
@@ -33,7 +40,8 @@
 
 ## Next steps (ordered; take the first one)
 1. On the Pi, confirm `camera-stream.service` is enabled at boot and
-   `ustreamer.service` is disabled (cannot be checked remotely).
+   `ustreamer.service` is disabled (requires SSH; skipped on 2026-11-09
+   because the session was offline).
 2. Keep `systemd/Caddyfile` in sync with the deployed Caddyfile; the live host
    also serves `4l3a.hazardous-editorial.net`, which is absent from the copy in
    this repository.

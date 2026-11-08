@@ -7,54 +7,70 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span>Hazardous Editorial</span><span class="ticker-sep">//</span>
-        <span>Hazardous Editorial</span><span class="ticker-sep">//</span>
-        <span>Hazardous Editorial</span><span class="ticker-sep">//</span>
+  <div class="ticker ticker--slim" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span>Hazardous Editorial</span><span class="ticker__sep">//</span>
+        <span>Hazardous Editorial</span><span class="ticker__sep">//</span>
+        <span>Hazardous Editorial</span><span class="ticker__sep">//</span>
       </div>
-      <div class="ticker-group">
-        <span>Hazardous Editorial</span><span class="ticker-sep">//</span>
-        <span>Hazardous Editorial</span><span class="ticker-sep">//</span>
-        <span>Hazardous Editorial</span><span class="ticker-sep">//</span>
+      <div class="ticker__group">
+        <span>Hazardous Editorial</span><span class="ticker__sep">//</span>
+        <span>Hazardous Editorial</span><span class="ticker__sep">//</span>
+        <span>Hazardous Editorial</span><span class="ticker__sep">//</span>
       </div>
     </div>
   </div>
 
-  <header>
-    <a class="back-link" href="/">← Home</a>
-    <h1>Maze game</h1>
-    <p>WELCOME TO THE HAZARDOUS LABOTORY</p>
-    <p id="status">Checking status…</p>
-  </header>
+  <div class="page">
+    <header class="page-header">
+      <a class="link-back" href="/">← Front page</a>
+      <p class="kicker">Control room — Dispatch 05</p>
+      <h1>Maze game</h1>
+      <p class="page-header__deck">Welcome to the Hazardous Labotory.</p>
+      <p class="status" id="status">Checking status…</p>
+    </header>
 
-  <main class="layout">
-    <section class="camera-panel">
-      <h2>Live camera</h2>
-      <div class="camera-frame">
-        <img id="cameraStream" src="/camera/stream" alt="Live camera view" />
-      </div>
-      <p id="cameraStatus">Connecting…</p>
-    </section>
+    <main class="layout">
+      <section class="panel camera-panel">
+        <h2 class="panel__title">Live camera</h2>
+        <div class="camera-frame">
+          <img id="cameraStream" src="/camera/stream" alt="Live camera view" />
+        </div>
+        <p class="status" id="cameraStatus">Connecting…</p>
+      </section>
 
-    <section class="control-panel">
-      <div id="joinPanel">
-        <button id="printBtn" type="button">Get your code</button>
-        <p>Minitel response</p><p id="printResult"></p>
-      </div>
+      <section class="panel control-panel">
+        <h2 class="panel__title">Control desk</h2>
 
-      <form id="passcodeForm" hidden>
-        <input type="text" id="passcodeInput" placeholder="Enter passcode" />
-        <button id="passcodeBtn" type="submit">Send</button>
-        <p id="passcodeResult"></p>
-      </form>
+        <div class="panel__block" id="joinPanel">
+          <button id="printBtn" type="button">Get your code</button>
+          <p class="status-label">Minitel response</p>
+          <p class="status" id="printResult"></p>
+        </div>
 
-      <p>Session status</p><p id="sessionStatus">Not yet connected...</p>
-    </section>
-  </main>
+        <form class="panel__block" id="passcodeForm" hidden>
+          <label class="status-label" for="passcodeInput">Passcode</label>
+          <div class="field-row">
+            <input type="text" id="passcodeInput" placeholder="Enter passcode" />
+            <button id="passcodeBtn" type="submit">Send</button>
+          </div>
+          <p class="status" id="passcodeResult"></p>
+        </form>
+
+        <div class="panel__block">
+          <p class="status-label">Session status</p>
+          <p class="status" id="sessionStatus">Not yet connected…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__note">Hazardous Editorial — printed matter</p>
+      <p class="site-footer__note"><a href="/">Return to the front page →</a></p>
+    </footer>
+  </div>
 
   <script type="module" src="app.js"></script>
-
 </body>
 </html>
