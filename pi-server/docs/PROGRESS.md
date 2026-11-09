@@ -30,6 +30,10 @@
   example copy). `game.html` was restyled to the same newspaper system; all
   element IDs used by `app.js` are unchanged and no JavaScript changed.
   The Pi service check was skipped because this session worked offline.
+- Session 2026-11-09 (style pass): the masthead ticker is now white text on a
+  solid black strip (sans-serif), paragraphs are auto-hyphenated, and every
+  article is framed by a thick black rule with a square kicker marker and a
+  slight print-like rotation. Game panels use the same thicker border.
 - `docs/SPEC.md` is still the unfilled template: there are no approved
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
