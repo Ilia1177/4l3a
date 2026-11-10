@@ -34,6 +34,10 @@
   solid black strip (sans-serif), paragraphs are auto-hyphenated, and every
   article is framed by a thick black rule with a square kicker marker and a
   slight print-like rotation. Game panels use the same thicker border.
+- Session 2026-11-10 (front page grid): the front page is a single framed
+  grid with no gaps: a full-width lead over three briefs, separated by one
+  3px rule each (no doubled borders). The slight rotation now applies to the
+  content inside each cell, so the shared rules stay straight.
 - `docs/SPEC.md` is still the unfilled template: there are no approved
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
