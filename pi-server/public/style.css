@@ -439,7 +439,7 @@ img {
 .camera-frame img {
 	display: block;
 	width: 100%;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	background: var(--paper);
 	border: var(--rule-hair) solid var(--rule);

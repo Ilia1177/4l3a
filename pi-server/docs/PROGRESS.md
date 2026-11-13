@@ -42,6 +42,15 @@
   full-bleed (negative page margins, side borders removed), so the article
   rules reach the page edge; the dateline and footer rules follow. Text keeps
   its cell padding and the larger breakpoints keep the framed gutter.
+- Session 2026-11-13 (camera): `systemd/camera-stream.service` now sets
+  1920x1080 at 10 fps and quality 80, and the game page frame is 16:9. The
+  unit file was copied to the Pi checkout, but installing it into
+  `/etc/systemd/system` and restarting needs sudo, which this session could
+  not supply; the live service still runs 640x480 until those commands are
+  run. Sensor and service enablement were verified over SSH.
+- Verified on the Pi 2026-11-13: `camera-stream.service` is enabled,
+  `ustreamer.service` is disabled and inactive, and the sensor is a Pi Camera
+  v1 (OV5647, 5 MP; 640x480, 1296x972, 1920x1080 and 2592x1944 at 30 fps).
 - `docs/SPEC.md` is still the unfilled template: there are no approved
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
@@ -51,9 +60,11 @@
 - (none)
 
 ## Next steps (ordered; take the first one)
-1. On the Pi, confirm `camera-stream.service` is enabled at boot and
-   `ustreamer.service` is disabled (requires SSH; skipped on 2026-11-09
-   because the session was offline).
+1. Install the updated `camera-stream.service` on the Pi and restart it
+   (`sudo install …`, `sudo systemctl daemon-reload`,
+   `sudo systemctl restart camera-stream`), then verify 1920x1080 at 10 fps,
+   temperature and smoothness. The live unit still runs 640x480 because the
+   session had no sudo password.
 2. Keep `systemd/Caddyfile` in sync with the deployed Caddyfile; the live host
    also serves `4l3a.hazardous-editorial.net`, which is absent from the copy in
    this repository.
@@ -63,17 +74,22 @@
 ## Known issues
 - The camera bridge only implements `GET`; `HEAD` on any camera endpoint
   returns `501`, so health checks must use `GET`.
+- The bridge has no watchdog: if `rpicam-vid` hangs, the blocking
+  `proc.stdout.read()` never returns, so the process is not restarted and
+  `/camera/state` reports `"online": false` with a stale last frame. Observed
+  on 2026-11-13 after ~5 h of streaming; `systemctl restart camera-stream`
+  recovers it.
+- `app.js` updates the camera label from the `<img>` `load`/`error` events,
+  which are unreliable for an endless MJPEG stream, so it can stay on
+  "Connecting…" even when frames arrive.
 
 ## Unverified details
 - Exact `rpicam-apps` / `librpicam-app1` versions on the Pi, and whether the
   earlier `generateConfiguration` undefined-symbol error is fixed by a package
   upgrade or no longer applies. The bridge is producing frames, so
   `rpicam-vid` works in the current setup.
-- Whether `camera-stream.service` is enabled at boot and `ustreamer.service` is
-  disabled/masked; both are configured in the repo unit but their live state
-  was not inspected (no SSH access used).
-- Sensor model reported by `rpicam-hello --list-cameras`; measured throughput
-  during verification was ~11.5 fps at 640x480.
+- Real 1920x1080 throughput and bandwidth on the Pi (CPU, temperature, dropped
+  frames) until the updated unit is installed and measured.
 
 ## Maintenance notes
 - `make check` discovers `clang-tidy` on `PATH`, then through Homebrew LLVM

@@ -135,8 +135,11 @@ with `--max-time` when testing.
 
 The bridge stays bound to `127.0.0.1:8081`; only Caddy exposes it over TLS.
 Tune it with `CAMERA_WIDTH`, `CAMERA_HEIGHT`, `CAMERA_FPS` and `CAMERA_QUALITY`
-(defaults `640`, `480`, `12`, `80`). MJPEG bandwidth is high (roughly 4–10 Mbps
-per viewer at 640x480/12 fps).
+(defaults `640`, `480`, `12`, `80`). The unit in `systemd/` sets
+`1920x1080` at 10 fps and quality 80 for the Pi Camera v1 (OV5647), which
+supports `1920x1080` natively. MJPEG bandwidth is high and scales with
+resolution: roughly 4–10 Mbps per viewer at 640x480/12 fps, and several times
+that at 1080p.
 
 If `rpicam-vid` fails, `journalctl -u camera-stream` shows its stderr. Confirm
 `rpicam-hello --list-cameras` detects the sensor before changing anything else.

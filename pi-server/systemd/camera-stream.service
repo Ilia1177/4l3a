@@ -9,6 +9,10 @@ User=ilia
 SupplementaryGroups=video
 WorkingDirectory=/home/ilia/4l3a/pi-server
 Environment=PYTHONUNBUFFERED=1
+Environment=CAMERA_WIDTH=1920
+Environment=CAMERA_HEIGHT=1080
+Environment=CAMERA_FPS=10
+Environment=CAMERA_QUALITY=80
 ExecStart=/usr/bin/python3 /home/ilia/4l3a/pi-server/scripts/camera_stream.py
 Restart=on-failure
 RestartSec=3
