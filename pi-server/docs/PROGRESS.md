@@ -38,6 +38,10 @@
   grid with no gaps: a full-width lead over three briefs, separated by one
   3px rule each (no doubled borders). The slight rotation now applies to the
   content inside each cell, so the shared rules stay straight.
+- Session 2026-11-13: on screens up to 600px the front-page frame is
+  full-bleed (negative page margins, side borders removed), so the article
+  rules reach the page edge; the dateline and footer rules follow. Text keeps
+  its cell padding and the larger breakpoints keep the framed gutter.
 - `docs/SPEC.md` is still the unfilled template: there are no approved
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
