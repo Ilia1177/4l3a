@@ -208,11 +208,8 @@ img {
 	background: var(--paper);
 }
 
-.front-page__intro {
-	grid-column: 1 / -1;
-	margin: 0;
-	padding: var(--space-4);
-	border-bottom: var(--rule-heavy) solid var(--rule);
+.studio-intro {
+	margin: var(--space-5) 0 0;
 	font-style: italic;
 }
 

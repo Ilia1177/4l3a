@@ -69,10 +69,9 @@
   `/camera/stream` delivered 61 frames in 6.1 s (~10 fps) through Caddy.
   `rpicam-vid` used ~33% CPU, the bridge ~1%, temperature was 33.6 °C and
   `vcgencmd get_throttled` returned 0x0.
-- Session 2026-12-14 (design): the front page now opens with an italic
-  standfirst paragraph inside the framed grid, above the lead story, that
-  introduces the studio. It spans all columns and is separated from the
-  articles by the heavy rule.
+- Session 2026-12-14 (design): the front page opens with an italic standfirst
+  paragraph that introduces the studio. It sits above the framed grid, so it
+  carries no black outline, and is followed by the framed lead and briefs.
 
 ## In progress
 - (none)
