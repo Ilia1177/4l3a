@@ -18,6 +18,10 @@
   `/camera/state` returned `"online": true` (640x480, 12 fps), `/camera/snapshot`
   returned a 35 KB 640x480 JPEG, and `/camera/stream` delivered ~46 frames
   (~1.6 MB) in a 4 s capture.
+- As of 2026-12-14 the camera and site are served only through Caddy at
+  `https://www.hazardous-editorial.net/camera/…`; nothing listens on port
+  30777 any more and `4l3a.duckdns.org` fails the TLS handshake, so the
+  2026-11-03 URL above is historical.
 - The camera section of `README.md` now documents the `rpicam-vid` bridge and
   its three endpoints instead of `ustreamer`.
 - Session 2026-11-07: working tree clean on branch `design`, latest commit
@@ -55,19 +59,29 @@
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
 - `docs/DECISIONS.md` has no entries yet.
+- Session 2026-12-14 (camera 1080p): the updated `camera-stream.service` was
+  already installed in `/etc/systemd/system`, byte-identical to the repo copy,
+  and the live service had been running 1920x1080 @ 10 fps, quality 80 since
+  2026-12-08. It had stopped producing frames again (last frame 9.2 h old,
+  `"online": false`), matching the watchdog issue; `systemctl restart
+  camera-stream` recovered it. After the restart: `/camera/state` reports
+  online at 1920x1080, `/camera/snapshot` returns a 58 KB 1920x1080 JPEG, and
+  `/camera/stream` delivered 61 frames in 6.1 s (~10 fps) through Caddy.
+  `rpicam-vid` used ~33% CPU, the bridge ~1%, temperature was 33.6 °C and
+  `vcgencmd get_throttled` returned 0x0.
 
 ## In progress
 - (none)
 
 ## Next steps (ordered; take the first one)
-1. Install the updated `camera-stream.service` on the Pi and restart it
-   (`sudo install …`, `sudo systemctl daemon-reload`,
-   `sudo systemctl restart camera-stream`), then verify 1920x1080 at 10 fps,
-   temperature and smoothness. The live unit still runs 640x480 because the
-   session had no sudo password.
-2. Keep `systemd/Caddyfile` in sync with the deployed Caddyfile; the live host
-   also serves `4l3a.hazardous-editorial.net`, which is absent from the copy in
-   this repository.
+1. Add a watchdog to `scripts/camera_stream.py`: if no frame arrives for a few
+   seconds while `rpicam-vid` is running, kill and restart it, so the bridge
+   recovers from the hang seen on 2026-11-13 and again on 2026-12-14 instead of
+   needing `systemctl restart camera-stream`. Cover it with a test.
+2. Keep `systemd/Caddyfile` in sync with the deployed Caddyfile: the live host
+   serves `hazardous-editorial.net` / `www.hazardous-editorial.net` and no
+   longer answers `4l3a.duckdns.org` or port 30777, while the repo copy still
+   lists only `4l3a.duckdns.org`.
 3. Fill `docs/SPEC.md` with user-approved requirements (goal, requirements,
    API table, non-goals) so further feature work has an authoritative source.
 
@@ -77,8 +91,8 @@
 - The bridge has no watchdog: if `rpicam-vid` hangs, the blocking
   `proc.stdout.read()` never returns, so the process is not restarted and
   `/camera/state` reports `"online": false` with a stale last frame. Observed
-  on 2026-11-13 after ~5 h of streaming; `systemctl restart camera-stream`
-  recovers it.
+  on 2026-11-13 after ~5 h of streaming and again on 2026-12-14 after ~6 days
+  (last frame 9.2 h old); `systemctl restart camera-stream` recovers it.
 - `app.js` updates the camera label from the `<img>` `load`/`error` events,
   which are unreliable for an endless MJPEG stream, so it can stay on
   "Connecting…" even when frames arrive.
@@ -88,8 +102,9 @@
   earlier `generateConfiguration` undefined-symbol error is fixed by a package
   upgrade or no longer applies. The bridge is producing frames, so
   `rpicam-vid` works in the current setup.
-- Real 1920x1080 throughput and bandwidth on the Pi (CPU, temperature, dropped
-  frames) until the updated unit is installed and measured.
+- Whether the 1080p hang correlates with heat, USB/network activity or simply
+  uptime; the 2026-12-14 restart had temperature at 33.6 °C with no throttling,
+  so thermal stress was not the trigger.
 
 ## Maintenance notes
 - `make check` discovers `clang-tidy` on `PATH`, then through Homebrew LLVM
