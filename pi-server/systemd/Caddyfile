@@ -1,4 +1,12 @@
-# TLS for both hosts uses the Porkbun DNS challenge configured on the Pi.
+# TLS for both hosts uses the Porkbun DNS challenge; the API keys come from
+# the Caddy service environment (PORKBUN_API_KEY, PORKBUN_API_SECRET_KEY).
+{
+	acme_dns porkbun {
+		api_key {env.PORKBUN_API_KEY}
+		api_secret_key {env.PORKBUN_API_SECRET_KEY}
+	}
+}
+
 # The static newspaper is served straight from the checkout; only /api/*
 # reaches the C++ maze-game service, and /camera/* the camera bridge.
 # Caddy runs as user `caddy`, so /home/ilia must be traversable
