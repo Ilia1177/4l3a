@@ -72,6 +72,14 @@
 - Session 2026-12-14 (design): the front page opens with an italic standfirst
   paragraph that introduces the studio. It sits above the framed grid, so it
   carries no black outline, and is followed by the framed lead and briefs.
+- Session 2026-12-16 (outage): the site returned 502 because `pi-server`
+  failed with `203/EXEC`: the `server` binary was missing. The 2026-12-14
+  `build/` tree had been configured as root and left without a binary.
+  Rebuilt the deployed checkout (`6e8fb0d`) into a fresh ilia-owned `build/`;
+  the old root-owned tree was moved to `/home/ilia/pi-server-build.root` and
+  still needs `sudo rm -rf` (sudo required a password in this session).
+  `pi-server` restarted on its own once `build/server` existed; `/`, all
+  static pages, and `/camera/state` return 200.
 
 ## In progress
 - (none)
@@ -114,6 +122,10 @@
   (`brew --prefix llvm`). If neither is available, install it or pass an
   explicit `CLANG_TIDY=/path/to/clang-tidy`; the gate fails with an explicit
   message instead of silently skipping the lint.
+- The Pi build tree `/home/ilia/4l3a/pi-server/build` must stay owned by
+  `ilia`: configure and build as `ilia`, never with `sudo`. A root-owned tree
+  cannot be rebuilt or extended by the service user and broke the site on
+  2026-12-16.
 
 ## How to build / run
 - `make build`, `make test`, `make test-frontend`, `make check`
