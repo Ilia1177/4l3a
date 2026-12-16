@@ -24,36 +24,18 @@
 
   <div class="page">
     <main>
-      <article class="article">
+      <article class="article" data-article="edition">
         <a class="link-back" href="/">← Front page</a>
-        <p class="kicker">Dispatch 04 — Edition</p>
-        <h1 class="article__title">Edition</h1>
-        <p class="article__deck">
-          One sheet, folded once, numbered by hand and given away for free.
-        </p>
+        <p class="kicker"></p>
+        <h1 class="article__title">
+          <span class="visually-hidden">Loading article…</span>
+        </h1>
+        <p class="article__deck"></p>
         <div class="article__meta">
-          <span>By the editorial desk</span>
-          <span>November 9, 2026</span>
+          <span class="article__byline"></span>
+          <span class="article__date"></span>
         </div>
-        <div class="article__body">
-          <p>
-            This is the first edition. It is printed in black on white, dated,
-            and kept in a drawer behind the machine until someone asks for it.
-          </p>
-          <p>
-            Each copy carries a number in the corner. The numbers are written
-            with the same pen, so the sequence is legible but not perfectly
-            even, and no two copies sit the same way on the page.
-          </p>
-          <p>
-            The edition is not sold. It is handed over, folded once, with the
-            instruction to pass it on or leave it somewhere it will be found.
-          </p>
-          <p>
-            When the drawer is empty, the next edition begins. Until then, this
-            one is the only one.
-          </p>
-        </div>
+        <div class="article__body"></div>
       </article>
     </main>
 
@@ -62,5 +44,6 @@
       <p class="site-footer__note"><a href="/">Return to the front page →</a></p>
     </footer>
   </div>
+  <script type="module" src="/article-page.js"></script>
 </body>
 </html>

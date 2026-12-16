@@ -20,3 +20,9 @@ when a task made none.
   `pi-server/` nesting served no purpose - rejected: keeping the nested
   folder and renaming the GitHub repo (paths stay confusing), symlinking the
   root to `pi-server/` (fragile tooling and Windows/git issues).
+- 2026-12-16 - Single JSON content source per article: `public/articles/<slug>.json`
+  holds the full text and preview count, and client-side `articles.mjs` renders
+  both the article page and the front-page card from it - one place to edit
+  and no duplicated copy - rejected: editing both HTML files by hand (drifts),
+  a Python/Node build step generating static HTML (new tooling and deploy
+  step; can be added later if no-JS/SEO matters).

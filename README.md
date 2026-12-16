@@ -50,6 +50,15 @@ locally, serve `public/` with any static server (for example
 `python3 -m http.server -d public 8000`); API calls need Caddy in front.
 Watch `visits.log` in the `build/` folder and the console output for API hits.
 
+## Editing articles
+
+Each article lives in one JSON file under `public/articles/` (`workshop.json`,
+`risoprint.json`, `last-news.json`, `edition.json`). The full article page
+(`workshop.html`, …) and its card on the front page (`index.html`) are both
+rendered from that file by `public/articles.mjs`; never edit the text in the
+HTML files. `body` is an array of paragraphs and `previewParagraphs` controls
+how many leading paragraphs appear on the front page.
+
 ## Install as a systemd service
 
 ```bash

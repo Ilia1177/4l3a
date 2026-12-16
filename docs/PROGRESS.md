@@ -8,7 +8,8 @@
   warnings-as-errors.
 - GoogleTest/CTest is wired; 36 backend tests cover SessionManager,
   WordSanitizer, MazeCode, and MinitelController (with FakeMaze).
-- Frontend helpers live in `public/session-utils.mjs`; 6 Node tests cover them.
+- Frontend helpers live in `public/session-utils.mjs` and
+  `public/articles.mjs`; 13 Node tests cover them and the article JSON files.
 - `src/minitel/Minitel1B_Hard.{h,cpp}` is treated as vendored: it is built into
   `minitel_platform` but excluded from project format/lint checks.
 - `make check` runs format checks, clang-tidy, build, backend tests, frontend
@@ -59,7 +60,12 @@
 - `docs/SPEC.md` is still the unfilled template: there are no approved
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
-- `docs/DECISIONS.md` records the website/game service split (2026-12-16).
+- `docs/DECISIONS.md` records the website/game service split and the
+  single-JSON article content source (2026-12-16).
+- Article content lives in `public/articles/<slug>.json` and is rendered into
+  both the article pages and the front-page cards by `public/articles.mjs`
+  (entry scripts `article-page.js` and `front-page.js`). Frontend Node tests
+  include article validation/preview tests.
 - Session 2026-12-14 (camera 1080p): the updated `camera-stream.service` was
   already installed in `/etc/systemd/system`, byte-identical to the repo copy,
   and the live service had been running 1920x1080 @ 10 fps, quality 80 since
@@ -118,6 +124,15 @@
   of the tree. OpenCode commands/agent, README, systemd units and the
   Caddyfile now point at `/home/ilia/4l3a`; the Pi deployment itself still
   needs sudo.
+- Session 2026-12-16 (single-source articles): each article's full text now
+  lives in `public/articles/<slug>.json` (`workshop`, `risoprint`,
+  `last-news`, `edition`). `public/articles.mjs` loads and validates the JSON
+  and hydrates the article pages (`article-page.js`, `data-article="<slug>"`)
+  and the front-page cards (`front-page.js`, `data-story="<slug>"`), using the
+  first `previewParagraphs` paragraphs as the preview. The HTML pages now
+  contain only skeleton slots; tests cover validation, preview slicing and
+  all four content files. The workshop photo data lives in the JSON too and is
+  rendered from the same place.
 
 ## In progress
 - (none)

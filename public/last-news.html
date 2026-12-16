@@ -24,37 +24,18 @@
 
   <div class="page">
     <main>
-      <article class="article">
+      <article class="article" data-article="last-news">
         <a class="link-back" href="/">← Front page</a>
-        <p class="kicker">Dispatch 03 — Last news</p>
-        <h1 class="article__title">Last news</h1>
-        <p class="article__deck">
-          The printer jammed twice, the camera stayed online, and the lab kept
-          its lights on.
-        </p>
+        <p class="kicker"></p>
+        <h1 class="article__title">
+          <span class="visually-hidden">Loading article…</span>
+        </h1>
+        <p class="article__deck"></p>
         <div class="article__meta">
-          <span>By the editorial desk</span>
-          <span>November 9, 2026</span>
+          <span class="article__byline"></span>
+          <span class="article__date"></span>
         </div>
-        <div class="article__body">
-          <p>
-            A short roundup of the week: new paper in the drawer, a repaired
-            ribbon, and one passcode that has still not been used.
-          </p>
-          <p>
-            The camera in the corner has been up for twelve days without
-            interruption. Its feed is grey, square and slightly too slow, which
-            the desk considers correct.
-          </p>
-          <p>
-            Two sessions were booked and both arrived early. The third was
-            cancelled by a note left under the door, unsigned.
-          </p>
-          <p>
-            Next week the workshop moves to the back room while the front is
-            repainted. The ticker will keep running.
-          </p>
-        </div>
+        <div class="article__body"></div>
       </article>
     </main>
 
@@ -63,5 +44,6 @@
       <p class="site-footer__note"><a href="/">Return to the front page →</a></p>
     </footer>
   </div>
+  <script type="module" src="/article-page.js"></script>
 </body>
 </html>

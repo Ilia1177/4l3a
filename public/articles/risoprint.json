@@ -1,0 +1,15 @@
+{
+	"slug": "risoprint",
+	"kicker": "Dispatch 02 — RisoPrint",
+	"title": "RisoPrint",
+	"deck": "Two inks, one drum, and a paper stock that refuses to stay flat.",
+	"byline": "By the editorial desk",
+	"date": "November 9, 2026",
+	"previewParagraphs": 1,
+	"body": [
+		"The risograph runs in the back room. Each colour is a separate pass through the drum, so every copy is slightly out of register and slightly better for it.",
+		"Black goes first, always. The second ink is chosen the morning of the run, usually from whatever is already open, and the decision is never written down.",
+		"Sheets are stacked on the floor to dry. By afternoon the stack has a curve in it, and by evening the curve is part of the design.",
+		"The result is a small run: enough for the drawer, the wall, and a few envelopes that leave the building without a return address."
+	]
+}

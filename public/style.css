@@ -287,6 +287,10 @@ img {
 	font-size: 1em;
 }
 
+.load-error {
+	font-style: italic;
+}
+
 .story__byline {
 	margin: 0 0 var(--space-3);
 	font-family: var(--mono);

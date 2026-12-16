@@ -1,0 +1,15 @@
+{
+	"slug": "last-news",
+	"kicker": "Dispatch 03 — Last news",
+	"title": "Last news",
+	"deck": "The printer jammed twice, the camera stayed online, and the lab kept its lights on.",
+	"byline": "By the editorial desk",
+	"date": "November 9, 2026",
+	"previewParagraphs": 1,
+	"body": [
+		"A short roundup of the week: new paper in the drawer, a repaired ribbon, and one passcode that has still not been used.",
+		"The camera in the corner has been up for twelve days without interruption. Its feed is grey, square and slightly too slow, which the desk considers correct.",
+		"Two sessions were booked and both arrived early. The third was cancelled by a note left under the door, unsigned.",
+		"Next week the workshop moves to the back room while the front is repainted. The ticker will keep running."
+	]
+}
