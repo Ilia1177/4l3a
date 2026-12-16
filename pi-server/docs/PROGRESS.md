@@ -80,6 +80,10 @@
   still needs `sudo rm -rf` (sudo required a password in this session).
   `pi-server` restarted on its own once `build/server` existed; `/`, all
   static pages, and `/camera/state` return 200.
+- Session 2026-12-16 (workshop photo): the workshop article now shows a
+  grayscale hero photo (`public/img/workshop1.jpg`, resized to 1600x584 and
+  stripped of EXIF) between the meta line and the body, with a mono caption.
+  The raw 10 MB original stays in `pi-server/img/`, which is gitignored.
 
 ## In progress
 - (none)

@@ -379,6 +379,27 @@ img {
 	text-transform: uppercase;
 }
 
+.article__figure {
+	margin: 0 0 var(--space-5);
+}
+
+.article__figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: var(--rule-hair) solid var(--rule);
+	filter: grayscale(1) contrast(1.05);
+}
+
+.article__figure figcaption {
+	margin-top: var(--space-2);
+	color: var(--ink-muted);
+	font-family: var(--mono);
+	font-size: 0.66rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
 .article__body p {
 	margin: 0 0 0.7em;
 }
