@@ -42,13 +42,6 @@ int runServer() {
     }
     MinitelController controller(g_session, *maze);
 
-    auto ret = svr.set_mount_point("/", "./public");
-    if (!ret) {
-        std::cerr << "Couldn't mount ./public — does the folder exist next to the binary?\n";
-        delete maze;
-        return 1;
-    }
-
     std::thread watcher([&svr, &status]() {
         while (!g_signal) {
             std::this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -73,7 +66,7 @@ int runServer() {
         }
     });
 
-    registerRoutes(svr, *maze, controller);
+    registerRoutes(svr, controller);
 
     const std::string host = "127.0.0.1";
     const int port = 8080;

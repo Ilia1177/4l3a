@@ -5,7 +5,7 @@
   `pi-server/AGENTS.md` holds project-specific rules.
 - `app_core`, `server`, and `app_tests` CMake targets build with C++20 and
   warnings-as-errors.
-- GoogleTest/CTest is wired; 34 backend tests cover SessionManager,
+- GoogleTest/CTest is wired; 36 backend tests cover SessionManager,
   WordSanitizer, MazeCode, and MinitelController (with FakeMaze).
 - Frontend helpers live in `public/session-utils.mjs`; 6 Node tests cover them.
 - `src/minitel/Minitel1B_Hard.{h,cpp}` is treated as vendored: it is built into
@@ -86,20 +86,31 @@
   article it sits between the meta line and the body; on the front page it
   sits above the three-column body. The raw 10 MB original stays in
   `pi-server/img/`, which is gitignored.
+- Session 2026-12-16 (service split): the website and the maze game are now
+  separate services. `pi-server` is API-only (`/api/*`, port 8080); it no
+  longer mounts `public/` and the `/game.html` pre-route hook moved to
+  `POST /api/minitel/visit`, called by `app.js` on page load. Caddy serves
+  `public/` with `file_server`, proxies `/api/*` to `127.0.0.1:8080` and
+  `/camera/*` to `127.0.0.1:8081`, and redirects the apex host to `www`.
+  Not deployed yet: the live Caddyfile needs root, and `/home/ilia` is mode
+  `700` so the `caddy` user must be granted traverse (`setfacl -m u:caddy:x`
+  or `chmod o+x`). Deploy Caddy first, then rebuild/restart `pi-server`.
 
 ## In progress
 - (none)
 
 ## Next steps (ordered; take the first one)
-1. Add a watchdog to `scripts/camera_stream.py`: if no frame arrives for a few
+1. Deploy the website/game split on the Pi: grant `caddy` traverse on
+   `/home/ilia`, copy `systemd/Caddyfile` to `/etc/caddy/Caddyfile`, reload
+   Caddy, then rebuild `pi-server` and restart it. Verify `/`, `/game.html`,
+   `/camera/state` and `/api/status` through Caddy.
+2. Clean up the leftover root-owned tree: `sudo rm -rf
+   /home/ilia/pi-server-build.root`.
+3. Add a watchdog to `scripts/camera_stream.py`: if no frame arrives for a few
    seconds while `rpicam-vid` is running, kill and restart it, so the bridge
    recovers from the hang seen on 2026-11-13 and again on 2026-12-14 instead of
    needing `systemctl restart camera-stream`. Cover it with a test.
-2. Keep `systemd/Caddyfile` in sync with the deployed Caddyfile: the live host
-   serves `hazardous-editorial.net` / `www.hazardous-editorial.net` and no
-   longer answers `4l3a.duckdns.org` or port 30777, while the repo copy still
-   lists only `4l3a.duckdns.org`.
-3. Fill `docs/SPEC.md` with user-approved requirements (goal, requirements,
+4. Fill `docs/SPEC.md` with user-approved requirements (goal, requirements,
    API table, non-goals) so further feature work has an authoritative source.
 
 ## Known issues

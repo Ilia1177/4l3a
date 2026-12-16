@@ -15,7 +15,7 @@ class Maze : public IMaze {
     Maze();
     ~Maze(void) override;
 
-    void wakeup();
+    void wakeup() override;
     void level_1();
     void level_2();
     void level_3();

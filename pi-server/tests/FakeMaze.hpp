@@ -29,12 +29,15 @@ class FakeMaze : public IMaze {
 
     void play_game() override { ++playGameCalls; }
 
+    void wakeup() override { ++wakeupCalls; }
+
     int printCodeCalls = 0;
     int getCodeCalls = 0;
     int verifyPassCalls = 0;
     int gameOverCalls = 0;
     int initCalls = 0;
     int playGameCalls = 0;
+    int wakeupCalls = 0;
     bool verifyResult = false;
     std::string code = "secret";
     std::string lastSubmittedCode;

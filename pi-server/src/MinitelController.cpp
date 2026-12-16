@@ -15,6 +15,10 @@ std::string tokenFromRequest(const httplib::Request& req) {
 }
 
 void MinitelController::registerRoutes(httplib::Server& svr) {
+    // Game page opened - reset or wake the Minitel display.
+    svr.Post("/api/minitel/visit",
+             [this](const httplib::Request& req, httplib::Response& res) { visit(req, res); });
+
     svr.Post(
         "/api/minitel/validSession",
         [this](const httplib::Request& req, httplib::Response& res) { validSession(req, res); });
@@ -34,6 +38,16 @@ void MinitelController::registerRoutes(httplib::Server& svr) {
     // Hazardous lab - submit passcode
     svr.Post("/api/minitel/hazardousLab",
              [this](const httplib::Request& req, httplib::Response& res) { submitCode(req, res); });
+}
+
+void MinitelController::visit(const httplib::Request&, httplib::Response& res) {
+    if (session_.is_valid()) {
+        maze_.wakeup();
+    } else {
+        maze_.init();
+    }
+    res.status = 200;
+    res.set_content("{\"status\":\"ready\"}", "application/json");
 }
 
 void MinitelController::validSession(const httplib::Request& req, httplib::Response& res) {

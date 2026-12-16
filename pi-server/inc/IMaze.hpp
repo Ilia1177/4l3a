@@ -13,6 +13,7 @@ class IMaze {
     virtual void game_over(const std::string& message) = 0;
     virtual void init() = 0;
     virtual void play_game() = 0;
+    virtual void wakeup() = 0;
 };
 
 #endif  // IMAZE_HPP

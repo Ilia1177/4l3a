@@ -45,6 +45,29 @@ class MinitelControllerTest : public ::testing::Test {
     MinitelController controller{session, maze};
 };
 
+TEST_F(MinitelControllerTest, VisitWithoutSessionInitializesMaze) {
+    httplib::Request req;
+    httplib::Response res;
+
+    controller.visit(req, res);
+
+    EXPECT_EQ(res.status, 200);
+    EXPECT_EQ(maze.initCalls, 1);
+    EXPECT_EQ(maze.wakeupCalls, 0);
+}
+
+TEST_F(MinitelControllerTest, VisitWithSessionWakesMaze) {
+    join();
+    httplib::Request req;
+    httplib::Response res;
+
+    controller.visit(req, res);
+
+    EXPECT_EQ(res.status, 200);
+    EXPECT_EQ(maze.initCalls, 0);
+    EXPECT_EQ(maze.wakeupCalls, 1);
+}
+
 TEST_F(MinitelControllerTest, JoinReturnsToken) {
     httplib::Request req;
     httplib::Response res;

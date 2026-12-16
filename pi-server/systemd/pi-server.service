@@ -1,15 +1,15 @@
 [Unit]
-Description=C++ web server for 4l3a.duckdns.org
+Description=Maze game API service for 4l3a
 After=network.target
 
 [Service]
 Type=simple
-# Adjust the user and paths below to match your Pi setup
-User=pi
-WorkingDirectory=/home/pi/pi-server/build
-ExecStart=/home/pi/pi-server/build/server
+User=ilia
+WorkingDirectory=/home/ilia/4l3a/pi-server/build
+ExecStart=/home/ilia/4l3a/pi-server/build/server
 Restart=on-failure
 RestartSec=3
+TimeoutStopSec=10
 
 # Basic hardening — remove any of these if they cause issues
 NoNewPrivileges=true

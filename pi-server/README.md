@@ -1,7 +1,9 @@
 # pi-server
 
-C++ HTTP server (cpp-httplib) serving `public/` on `127.0.0.1:8080`, meant to
-sit behind Caddy which handles TLS for `4l3a.duckdns.org`.
+C++ maze-game API server (cpp-httplib) on `127.0.0.1:8080`, meant to sit behind
+Caddy. Caddy serves the static site from `public/` directly and proxies only
+`/api/*` to this server (and `/camera/*` to the camera bridge), so a crash in
+the game service or the Minitel hardware does not take the website down.
 
 ## Build (on the Pi)
 
@@ -41,14 +43,17 @@ cd build
 ./server
 ```
 
-Visit `http://<pi-local-ip>:8080` directly to test before wiring up Caddy.
-Watch `visits.log` in the `build/` folder, and the console output, to see the
-`onClientVisit()` hook firing on each request.
+The server no longer serves the website; test the API directly, e.g.
+`curl -s http://127.0.0.1:8080/api/status` or
+`curl -s -X POST http://127.0.0.1:8080/api/minitel/visit`. To browse the site
+locally, serve `public/` with any static server (for example
+`python3 -m http.server -d public 8000`); API calls need Caddy in front.
+Watch `visits.log` in the `build/` folder and the console output for API hits.
 
 ## Install as a systemd service
 
 ```bash
-# edit systemd/pi-server.service first: fix User= and paths if not "pi"
+# edit systemd/pi-server.service first: fix User= and paths if not "ilia"
 sudo cp systemd/pi-server.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now pi-server
@@ -58,14 +63,27 @@ journalctl -u pi-server -f   # tail logs
 
 ## Caddy
 
+`systemd/Caddyfile` serves the static pages from `public/` with `file_server`,
+proxies `/api/*` to `127.0.0.1:8080` and `/camera/*` to `127.0.0.1:8081`.
+
+Caddy runs as user `caddy`, while the checkout lives in `/home/ilia` (mode
+`700`). Make the home directory traversable and the static files readable:
+
+```bash
+sudo setfacl -m u:caddy:x /home/ilia   # or: sudo chmod o+x /home/ilia
+```
+
+Then deploy the Caddyfile:
+
 ```bash
 sudo apt install -y caddy   # if not already installed
 sudo cp systemd/Caddyfile /etc/caddy/Caddyfile
 sudo systemctl reload caddy
 ```
 
-Make sure your router forwards external ports 80 and 443 to the Pi, and that
-DuckDNS is kept updated with your public IP.
+TLS uses the Porkbun DNS challenge configured in the deployed environment
+(`PORKBUN_API_KEY`, `PORKBUN_API_SECRET_KEY`). Make sure your router forwards
+external ports 80 and 443 to the Pi.
 
 ## Camera stream (Raspberry Pi only)
 
@@ -146,11 +164,11 @@ If `rpicam-vid` fails, `journalctl -u camera-stream` shows its stderr. Confirm
 
 ## Where to add your custom action
 
-Edit `onClientVisit()` in `src/main.cpp`. It currently logs to console and to
-`visits.log`, and bumps an in-memory counter exposed at `/api/status`. Add
-GPIO control, webhook calls, database writes, etc. there — see the comments
-in that function for a few concrete starting points.
+The maze-game API routes live in `src/routes.cpp` and `src/MinitelController.cpp`.
+`routes.cpp` has a pre-routing handler that bumps an in-memory counter exposed
+at `/api/status` for every API request. Add GPIO control, webhook calls,
+database writes, etc. there or in a dedicated controller method.
 
 If your action takes any real time (network calls, GPIO with delays, etc.),
 dispatch it to a `std::thread` or a small task queue instead of running it
-inline, so it doesn't add latency to every page load.
+inline, so it doesn't add latency to every request.

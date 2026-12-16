@@ -13,6 +13,7 @@ class MinitelController {
     MinitelController(SessionManager& session, IMaze& maze);
 
     void registerRoutes(httplib::Server& svr);
+    void visit(const httplib::Request& req, httplib::Response& res);
     void validSession(const httplib::Request& req, httplib::Response& res);
     void join(const httplib::Request& req, httplib::Response& res);
     void leave(const httplib::Request& req, httplib::Response& res);
