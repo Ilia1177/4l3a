@@ -57,7 +57,9 @@ Each article lives in one JSON file under `public/articles/` (`workshop.json`,
 (`workshop.html`, …) and its card on the front page (`index.html`) are both
 rendered from that file by `public/articles.mjs`; never edit the text in the
 HTML files. `body` is an array of paragraphs and `previewParagraphs` controls
-how many leading paragraphs appear on the front page.
+how many leading paragraphs appear on the front page. An optional `sections`
+array adds titled subsections on the article page (each item has `title` and
+`description`); the workshop article uses four of them, one per workshop.
 
 ## Install as a systemd service
 

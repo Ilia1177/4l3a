@@ -55,6 +55,25 @@ export function validateArticle(article) {
 			}
 		}
 	}
+	if (article.sections !== undefined) {
+		if (
+			!Array.isArray(article.sections) ||
+			article.sections.length === 0 ||
+			article.sections.some(
+				(section) =>
+					section === null ||
+					typeof section !== "object" ||
+					typeof section.title !== "string" ||
+					section.title.trim() === "" ||
+					typeof section.description !== "string" ||
+					section.description.trim() === "",
+			)
+		) {
+			throw new Error(
+				'Article field "sections" must be a non-empty array of objects with non-empty "title" and "description" strings',
+			);
+		}
+	}
 	return article;
 }
 
@@ -160,6 +179,24 @@ export function hydrateArticlePage(root, article) {
 	const body = root.querySelector(".article__body");
 	if (body) {
 		fillBody(body, article.body);
+	}
+	const sections = root.querySelector(".article__sections");
+	if (sections) {
+		sections.replaceChildren(
+			...(article.sections ?? []).map((section) => {
+				const element = document.createElement("section");
+				element.className = "article__section";
+
+				const heading = document.createElement("h2");
+				heading.textContent = section.title;
+
+				const description = document.createElement("p");
+				description.textContent = section.description;
+
+				element.append(heading, description);
+				return element;
+			}),
+		);
 	}
 	root.dataset.loaded = "true";
 }

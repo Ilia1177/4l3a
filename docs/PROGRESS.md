@@ -133,6 +133,12 @@
   contain only skeleton slots; tests cover validation, preview slicing and
   all four content files. The workshop photo data lives in the JSON too and is
   rendered from the same place.
+- Session 2026-12-16 (workshop sections): articles support an optional
+  `sections` array (`title` + `description`) rendered as `<section>` blocks
+  with `<h2>` headings on the article page. `workshop.json` now has a short
+  intro in `body` (used for the front-page preview) plus four workshop
+  sections while keeping its `figure`. The other article pages have the empty
+  `.article__sections` container ready for future sections.
 
 ## In progress
 - (none)

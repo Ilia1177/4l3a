@@ -14,9 +14,24 @@
 		"caption": "Inside the workshop terminal — ribbon cable, video chip, drive motor."
 	},
 	"body": [
-		"Inside the workshop, a row of typewriters waits under a single white lamp. Every visitor is handed a sheet of paper, a numbered passcode and a short list of instructions that nobody has ever managed to follow in order.",
-		"The room is quiet except for the tick of the printer and the low hum of the camera in the corner. Work is done slowly, by hand, and mistakes are kept on the page instead of being corrected.",
-		"Sessions begin on the hour. Latecomers are admitted, but their names are printed in the small type at the bottom of the edition.",
-		"Bring nothing. Everything needed is already on the table: a passcode, a sheet of paper, and enough time to fill it."
+		"Four workshops share one room: a typewriter bench, a printing corner, a camera in the corner and a table set for each session."
+	],
+	"sections": [
+		{
+			"title": "The typewriter bench",
+			"description": "Inside the workshop, a row of typewriters waits under a single white lamp. Every visitor is handed a sheet of paper, a numbered passcode and a short list of instructions that nobody has ever managed to follow in order."
+		},
+		{
+			"title": "The printing corner",
+			"description": "The room is quiet except for the tick of the printer and the low hum of the camera in the corner. Work is done slowly, by hand, and mistakes are kept on the page instead of being corrected."
+		},
+		{
+			"title": "The hourly sessions",
+			"description": "Sessions begin on the hour. Latecomers are admitted, but their names are printed in the small type at the bottom of the edition."
+		},
+		{
+			"title": "The table",
+			"description": "Bring nothing. Everything needed is already on the table: a passcode, a sheet of paper, and enough time to fill it."
+		}
 	]
 }

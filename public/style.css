@@ -291,6 +291,15 @@ img {
 	font-style: italic;
 }
 
+.article__section {
+	margin-top: 2rem;
+}
+
+.article__section h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.1rem;
+}
+
 .story__byline {
 	margin: 0 0 var(--space-3);
 	font-family: var(--mono);

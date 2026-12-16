@@ -101,6 +101,37 @@ test("validateArticle rejects missing fields and bad bodies", () => {
 	);
 });
 
+test("validateArticle accepts titled sections and rejects malformed ones", () => {
+	const base = {
+		slug: "x",
+		kicker: "k",
+		title: "t",
+		deck: "d",
+		byline: "b",
+		date: "2026",
+		body: ["intro"],
+	};
+	const valid = {
+		...base,
+		sections: [{ title: "One", description: "First workshop" }],
+	};
+
+	assert.equal(validateArticle(valid), valid);
+	assert.throws(
+		() => validateArticle({ ...base, sections: [] }),
+		/field "sections"/,
+	);
+	assert.throws(
+		() =>
+			validateArticle({ ...base, sections: [{ title: "", description: "x" }] }),
+		/field "sections"/,
+	);
+	assert.throws(
+		() => validateArticle({ ...base, sections: [{ title: "One" }] }),
+		/field "sections"/,
+	);
+});
+
 test("every article JSON file is valid and matches its filename", () => {
 	const entries = loadAllArticles();
 
@@ -112,4 +143,14 @@ test("every article JSON file is valid and matches its filename", () => {
 		assert.ok(preview.length >= 1);
 		assert.ok(preview.length <= article.body.length);
 	}
+});
+
+test("workshop article has four titled sections and keeps its figure", () => {
+	const { article: workshop } = loadAllArticles().find(
+		({ name }) => name === "workshop.json",
+	);
+
+	assert.equal(workshop.sections.length, 4);
+	assert.ok(workshop.figure);
+	assert.ok(workshop.figure.src);
 });
