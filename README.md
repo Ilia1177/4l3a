@@ -11,7 +11,7 @@ the game service or the Minitel hardware does not take the website down.
 sudo apt update
 sudo apt install -y build-essential cmake git
 
-cd pi-server
+cd /home/ilia/4l3a
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)
 ```

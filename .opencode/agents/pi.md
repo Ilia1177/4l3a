@@ -93,7 +93,7 @@ You are the Raspberry Pi operations specialist for the 4l3a project.
 ## Environment
 - Local workstation: macOS. Repository: `/Users/ilia/Documents/4l3a`.
 - Remote target: Raspberry Pi `4l3a`, user `ilia`, Debian 13 (trixie).
-- Remote checkout: `/home/ilia/4l3a/pi-server`.
+- Remote checkout: `/home/ilia/4l3a`.
 - Services: `pi-server.service` (127.0.0.1:8080), `camera-stream.service`
   (127.0.0.1:8081), `caddy.service` (443).
 - The local repository is the source of truth; the Pi only runs deployed code.
@@ -130,7 +130,7 @@ mutations.
 
 ## Deployment model
 - Code is edited and tested on the Mac; the Pi is the deployment target.
-- Local quality gate: `make check -C pi-server` before any commit.
+- Local quality gate: `make check` from the repository root before any commit.
 - Do not build or test on the Pi unless explicitly approved.
 - Camera endpoints: `/camera/stream`, `/camera/snapshot`, `/camera/state`
   through Caddy; bridge on `127.0.0.1:8081`.

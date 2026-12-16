@@ -1,3 +1,7 @@
 build/
+build-san/
+node_modules/
+.env
+/img/
 .DS_Store
 .cache

@@ -3,9 +3,9 @@ description: Resume work from saved project state
 ---
 
 Read:
-- pi-server/docs/SPEC.md
-- pi-server/docs/PROGRESS.md
-- pi-server/docs/DECISIONS.md
+- docs/SPEC.md
+- docs/PROGRESS.md
+- docs/DECISIONS.md
 
 Run `git status` and `git log --oneline -10`.
 

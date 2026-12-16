@@ -12,7 +12,7 @@
 # Caddy runs as user `caddy`, so /home/ilia must be traversable
 # (sudo setfacl -m u:caddy:x /home/ilia, or sudo chmod o+x /home/ilia).
 www.hazardous-editorial.net {
-	root * /home/ilia/4l3a/pi-server/public
+	root * /home/ilia/4l3a/public
 
 	handle_path /camera/* {
 		reverse_proxy 127.0.0.1:8081 {

@@ -1,8 +1,9 @@
 # Progress (update at end of every session)
 
 ## Current state
-- Repository workflow is defined at the root (`AGENTS.md`, `.opencode/`);
-  `pi-server/AGENTS.md` holds project-specific rules.
+- Repository workflow and project rules live in `AGENTS.md`; the project
+  files sit directly at the repository root (flattened from `pi-server/` on
+  2026-12-16).
 - `app_core`, `server`, and `app_tests` CMake targets build with C++20 and
   warnings-as-errors.
 - GoogleTest/CTest is wired; 36 backend tests cover SessionManager,
@@ -85,7 +86,7 @@
   resized to 1600x584 and stripped of EXIF), with a mono caption. On the
   article it sits between the meta line and the body; on the front page it
   sits above the three-column body. The raw 10 MB original stays in
-  `pi-server/img/`, which is gitignored.
+  `img/`, which is gitignored.
 - Session 2026-12-16 (service split): the website and the maze game are now
   separate services. `pi-server` is API-only (`/api/*`, port 8080); it no
   longer mounts `public/` and the `/game.html` pre-route hook moved to
@@ -107,17 +108,28 @@
 - Caveat: `/etc/caddy/Caddyfile` on disk is still the stale duckdns copy, so
   a Caddy restart or reboot will revert the routing until the repo Caddyfile
   is copied over it with sudo.
+- Session 2026-12-16 (flatten): `pi-server/` was flattened into the repository
+  root (`git mv`, history kept): `CMakeLists.txt`, `Makefile`, `cmake/`,
+  `src/`, `inc/`, `tests/`, `public/`, `scripts/`, `systemd/`, `docs/`,
+  `README*.md`, `.clang-format`, `.clang-tidy` and `compile_commands.json`.
+  `.gitignore` was merged at the root (ignored raw photo moved to `img/`),
+  `pi-server/AGENTS.md` was merged into the root `AGENTS.md`, the tracked
+  `inc/.DS_Store` was dropped, and stale local `build/` trees were moved out
+  of the tree. OpenCode commands/agent, README, systemd units and the
+  Caddyfile now point at `/home/ilia/4l3a`; the Pi deployment itself still
+  needs sudo.
 
 ## In progress
 - (none)
 
 ## Next steps (ordered; take the first one)
-1. Persist the Caddy config on the Pi (needs sudo):
-   `sudo cp /home/ilia/4l3a/pi-server/systemd/Caddyfile /etc/caddy/Caddyfile &&
-   sudo systemctl reload caddy`. The running config is already the new one,
-   but the file on disk is stale and a reboot would restore the duckdns-only
-   config and break TLS for `www.hazardous-editorial.net`. Optionally also copy
-   `systemd/pi-server.service` to refresh the unit description.
+1. Deploy the flattened layout on the Pi (needs sudo): pull the repo at
+   `/home/ilia/4l3a`, copy `systemd/Caddyfile` to `/etc/caddy/Caddyfile`
+   (updating `root` to `/home/ilia/4l3a/public`), copy the two units
+   (`pi-server.service`, `camera-stream.service`) to `/etc/systemd/system/`
+   for the new `/home/ilia/4l3a` paths, `sudo systemctl daemon-reload`,
+   configure and build a fresh ilia-owned `/home/ilia/4l3a/build` as `ilia`,
+   then reload Caddy and restart both services.
 2. Clean up the leftover root-owned tree: `sudo rm -rf
    /home/ilia/pi-server-build.root`.
 3. Add a watchdog to `scripts/camera_stream.py`: if no frame arrives for a few
@@ -153,7 +165,7 @@
   (`brew --prefix llvm`). If neither is available, install it or pass an
   explicit `CLANG_TIDY=/path/to/clang-tidy`; the gate fails with an explicit
   message instead of silently skipping the lint.
-- The Pi build tree `/home/ilia/4l3a/pi-server/build` must stay owned by
+- The Pi build tree `/home/ilia/4l3a/build` must stay owned by
   `ilia`: configure and build as `ilia`, never with `sudo`. A root-owned tree
   cannot be rebuilt or extended by the service user and broke the site on
   2026-12-16.
