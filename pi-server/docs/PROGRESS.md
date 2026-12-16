@@ -58,7 +58,7 @@
 - `docs/SPEC.md` is still the unfilled template: there are no approved
   requirements, so new feature work is blocked until the user fills it in.
   Existing features predate the spec and have no written requirements.
-- `docs/DECISIONS.md` has no entries yet.
+- `docs/DECISIONS.md` records the website/game service split (2026-12-16).
 - Session 2026-12-14 (camera 1080p): the updated `camera-stream.service` was
   already installed in `/etc/systemd/system`, byte-identical to the repo copy,
   and the live service had been running 1920x1080 @ 10 fps, quality 80 since
@@ -95,15 +95,29 @@
   Not deployed yet: the live Caddyfile needs root, and `/home/ilia` is mode
   `700` so the `caddy` user must be granted traverse (`setfacl -m u:caddy:x`
   or `chmod o+x`). Deploy Caddy first, then rebuild/restart `pi-server`.
+- Session 2026-12-16 (split deployed): `/home/ilia` was made traversable
+  (`drwx-----x`), `pi-server` was rebuilt and restarted with the API-only
+  binary, and Caddy was reloaded from the new routing config via the admin
+  API. A `4l3a.duckdns.org`-only Caddyfile had briefly been written to
+  `/etc/caddy/Caddyfile`, breaking TLS for `www.hazardous-editorial.net`
+  (`SSL_ERROR_INTERNAL_ERROR_ALERT`); loading the repo Caddyfile fixed it.
+  Verified live: `/`, `/workshop.html`, `/game.html`, `/style.css`,
+  `/img/workshop1.jpg`, `/api/status`, `/camera/state`, and
+  `POST /api/minitel/visit` return 200; apex redirects with 301.
+- Caveat: `/etc/caddy/Caddyfile` on disk is still the stale duckdns copy, so
+  a Caddy restart or reboot will revert the routing until the repo Caddyfile
+  is copied over it with sudo.
 
 ## In progress
 - (none)
 
 ## Next steps (ordered; take the first one)
-1. Deploy the website/game split on the Pi: grant `caddy` traverse on
-   `/home/ilia`, copy `systemd/Caddyfile` to `/etc/caddy/Caddyfile`, reload
-   Caddy, then rebuild `pi-server` and restart it. Verify `/`, `/game.html`,
-   `/camera/state` and `/api/status` through Caddy.
+1. Persist the Caddy config on the Pi (needs sudo):
+   `sudo cp /home/ilia/4l3a/pi-server/systemd/Caddyfile /etc/caddy/Caddyfile &&
+   sudo systemctl reload caddy`. The running config is already the new one,
+   but the file on disk is stale and a reboot would restore the duckdns-only
+   config and break TLS for `www.hazardous-editorial.net`. Optionally also copy
+   `systemd/pi-server.service` to refresh the unit description.
 2. Clean up the leftover root-owned tree: `sudo rm -rf
    /home/ilia/pi-server-build.root`.
 3. Add a watchdog to `scripts/camera_stream.py`: if no frame arrives for a few
