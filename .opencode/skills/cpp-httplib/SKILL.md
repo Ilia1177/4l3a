@@ -3,9 +3,9 @@ name: cpp-httplib
 description: How to structure, secure and test the backend built on cpp-httplib (yhirose/cpp-httplib, httplib.h). Use when adding or changing routes, handlers, static file serving, server settings, or HTTP tests.
 ---
 ## Structure (keep this shape)
-- `third_party/httplib/httplib.h` is vendored. NEVER edit it, never format or lint it. Include as a SYSTEM header.
-- `src/server.cpp` exposes `void register_routes(httplib::Server&, Services&)`. `main.cpp` only creates services, the server, calls `register_routes`, and `listen`.
-- Handlers are thin: parse + validate input -> call a service function -> serialize result. Business logic lives in `src/services/` with NO httplib types, so it is unit-testable.
+- `server/third_party/httplib/httplib.h` is vendored. NEVER edit it, never format or lint it. Include as a SYSTEM header.
+- `server/src/server.cpp` exposes `void register_routes(httplib::Server&, Services&)`. `main.cpp` only creates services, the server, calls `register_routes`, and `listen`.
+- Handlers are thin: parse + validate input -> call a service function -> serialize result. Business logic lives in `server/src/services/` with NO httplib types, so it is unit-testable.
 - One file per route group (`routes_users.cpp`, ...). Shared helpers: `json_error(res, status, msg)`, `parse_json_body(req)`.
 
 ## Handlers

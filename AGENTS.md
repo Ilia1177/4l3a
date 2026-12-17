@@ -4,21 +4,27 @@ This file is authoritative for the repository-wide workflow, project
 architecture, conventions and quality requirements.
 
 ## Layout
-- `src/` - C++20 backend (`src/services/` = logic with no httplib types).
-- `inc/` - backend headers.
-- `public/` - static frontend (vanilla HTML + JavaScript ES modules + CSS).
-- `tests/` - C++ tests (`tests/frontend/` for Node tests).
+Each service has its own folder:
+- `web/` - static website (vanilla HTML + JavaScript ES modules + CSS, article
+  JSON, images), served directly by Caddy.
+- `server/` - C++20 API + Minitel service and the camera bridge:
+  `server/src/` (`server/src/services/` = logic with no httplib types),
+  `server/inc/`, `server/tests/` (C++ tests), `server/scripts/` (camera
+  bridge), `server/cmake/`, `server/third_party/`, `server/CMakeLists.txt`
+  and `server/Makefile`.
 - `docs/` - spec, progress and decisions log.
-- `third_party/`, `cmake/`, `scripts/`, `systemd/` - dependencies, build
-  helpers, helper scripts and deployment units.
+- `systemd/` - deployment units and the Caddyfile.
 - `.opencode/` - OpenCode commands, agents and skills, discovered from the
   repository root.
+- Root `Makefile` runs the `server/` and `web/` quality gates.
 
 ## Stack
 - Backend: C++ (C++20), CMake, no heavy frameworks. Frontend: plain HTML +
   JavaScript (ES modules) + CSS. No frontend framework, no bundler.
-- HTTP server: cpp-httplib (vendored in `third_party/httplib/httplib.h`, never
-  edit it). Frontend files are served from `public/`.
+- HTTP server: cpp-httplib (vendored in
+  `server/third_party/httplib/httplib.h`, never edit it). Caddy serves the
+  static files from `web/` and proxies only `/api/*` and `/camera/*` to the
+  server.
 - Do not add dependencies without asking. Prefer the standard library.
 
 ## Session protocol (MANDATORY)
@@ -40,9 +46,10 @@ architecture, conventions and quality requirements.
 ### Finish (MANDATORY)
 A task is NOT complete until it has been committed.
 
-1. From the repository root, run `make check`. clang-tidy is discovered on
-   `PATH` or through Homebrew LLVM; override it with
-   `make CLANG_TIDY=/path/to/clang-tidy check` if needed.
+1. From the repository root, run `make check` (runs `make -C server check`
+   and `make -C web check`). clang-tidy is discovered on `PATH` or through
+   Homebrew LLVM; override it with
+   `make -C server CLANG_TIDY=/path/to/clang-tidy check` if needed.
 2. Fix all failures. Never bypass quality gates.
 3. Perform a final code review.
 4. Update `docs/PROGRESS.md`.
@@ -60,8 +67,9 @@ If Git refuses to commit, explain the exact error.
 Never report a task as completed without verifying its commit.
 
 ## Quality gates
-- From the repository root, `make check` = format check + lint + build
-  (warnings as errors) + tests (+ sanitizers). It must pass before any commit.
+- From the repository root, `make check` runs the server gate (format check +
+  lint + build with warnings as errors + C++ tests + sanitizers) and the web
+  gate (Biome format/lint + Node tests). It must pass before any commit.
 - Every new behavior gets a test. Bug fix = a failing test first.
 - Never disable a warning, test, or lint rule to make things pass. Ask instead.
 

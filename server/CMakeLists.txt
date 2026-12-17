@@ -43,5 +43,3 @@ target_link_libraries(server PRIVATE app_core)
 apply_quality(server)
 
 add_subdirectory(tests)
-
-file(CREATE_LINK ${CMAKE_SOURCE_DIR}/public ${CMAKE_BINARY_DIR}/public SYMBOLIC)

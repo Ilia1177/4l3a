@@ -7,7 +7,7 @@ import {
 	serverStatusText,
 	sessionStatusText,
 	withSessionToken,
-} from "../../public/session-utils.mjs";
+} from "../../session-utils.mjs";
 
 test("sessionStatusText describes the session state", () => {
 	assert.equal(sessionStatusText(true), "Connecté au laboratoire");

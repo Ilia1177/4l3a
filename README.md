@@ -1,9 +1,11 @@
 # pi-server
 
 C++ maze-game API server (cpp-httplib) on `127.0.0.1:8080`, meant to sit behind
-Caddy. Caddy serves the static site from `public/` directly and proxies only
-`/api/*` to this server (and `/camera/*` to the camera bridge), so a crash in
-the game service or the Minitel hardware does not take the website down.
+Caddy. The services live in separate folders: `web/` is the static website and
+`server/` holds this API, the Minitel hardware code and the camera bridge.
+Caddy serves `web/` directly and proxies only `/api/*` to the server (and
+`/camera/*` to the camera bridge), so a crash in the game service or the
+Minitel hardware does not take the website down.
 
 ## Build (on the Pi)
 
@@ -11,7 +13,7 @@ the game service or the Minitel hardware does not take the website down.
 sudo apt update
 sudo apt install -y build-essential cmake git
 
-cd /home/ilia/4l3a
+cd /home/ilia/4l3a/server
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)
 ```
@@ -21,41 +23,46 @@ so the Pi needs internet access at build time (not at run time).
 
 ## Tests
 
+From the repository root:
+
 ```bash
+make check          # server + web: format, lint, build, tests, sanitizers
 make test           # C++ tests (CTest) + frontend tests (node:test)
 make test-frontend  # frontend tests only
-make check          # format, lint, build, tests, sanitizers
+make -C server test # C++ tests only
+make -C web test    # frontend tests only
 ```
 
 Frontend tests use `node --test` and require Node 18 or newer. The vendored
-`src/minitel/Minitel1B_Hard.{h,cpp}` file is excluded from project format and
-lint checks. `clang-tidy` is discovered on `PATH` or through Homebrew LLVM; if
-needed, pass its path explicitly:
+`server/src/minitel/Minitel1B_Hard.{h,cpp}` file is excluded from project
+format and lint checks. `clang-tidy` is discovered on `PATH` or through
+Homebrew LLVM; if needed, pass its path explicitly:
 
 ```bash
-make CLANG_TIDY=/path/to/clang-tidy check
+make -C server CLANG_TIDY=/path/to/clang-tidy check
 ```
 
 ## Run manually (for testing)
 
 ```bash
-cd build
+cd server/build
 ./server
 ```
 
 The server no longer serves the website; test the API directly, e.g.
 `curl -s http://127.0.0.1:8080/api/status` or
 `curl -s -X POST http://127.0.0.1:8080/api/minitel/visit`. To browse the site
-locally, serve `public/` with any static server (for example
-`python3 -m http.server -d public 8000`); API calls need Caddy in front.
-Watch `visits.log` in the `build/` folder and the console output for API hits.
+locally, serve `web/` with any static server (for example
+`python3 -m http.server -d web 8000`); API calls need Caddy in front.
+Watch `visits.log` in the `server/build/` folder and the console output for API
+hits.
 
 ## Editing articles
 
-Each article lives in one JSON file under `public/articles/` (`workshop.json`,
+Each article lives in one JSON file under `web/articles/` (`workshop.json`,
 `risoprint.json`, `last-news.json`, `edition.json`). The full article page
-(`workshop.html`, …) and its card on the front page (`index.html`) are both
-rendered from that file by `public/articles.mjs`; never edit the text in the
+(`web/workshop.html`, …) and its card on the front page (`web/index.html`) are
+both rendered from that file by `web/articles.mjs`; never edit the text in the
 HTML files. `body` is an array of paragraphs and `previewParagraphs` controls
 how many leading paragraphs appear on the front page; the lead card also
 switches to 1 or 2 columns when the preview has 1 or 2 paragraphs. An optional
@@ -76,7 +83,7 @@ journalctl -u pi-server -f   # tail logs
 
 ## Caddy
 
-`systemd/Caddyfile` serves the static pages from `public/` with `file_server`,
+`systemd/Caddyfile` serves the static pages from `web/` with `file_server`,
 proxies `/api/*` to `127.0.0.1:8080` and `/camera/*` to `127.0.0.1:8081`.
 
 Caddy runs as user `caddy`, while the checkout lives in `/home/ilia` (mode
@@ -101,7 +108,7 @@ external ports 80 and 443 to the Pi.
 ## Camera stream (Raspberry Pi only)
 
 The page embeds an MJPEG stream at `/camera/stream`. A small Python bridge
-(`scripts/camera_stream.py`) runs `rpicam-vid` and re-serves its MJPEG output
+(`server/scripts/camera_stream.py`) runs `rpicam-vid` and re-serves its MJPEG output
 over HTTP on `127.0.0.1:8081`. Caddy strips the `/camera/` prefix and proxies
 the result to the bridge. The C++ server does not touch the camera, and the old
 `ustreamer` service is no longer used.
@@ -127,7 +134,7 @@ rpicam-hello --list-cameras
 Test the bridge manually before installing the service:
 
 ```bash
-python3 scripts/camera_stream.py &
+python3 server/scripts/camera_stream.py &
 curl -s http://127.0.0.1:8081/state
 curl -s -o /tmp/snapshot.jpg http://127.0.0.1:8081/snapshot
 file /tmp/snapshot.jpg   # JPEG image data, 640x480
@@ -177,7 +184,8 @@ If `rpicam-vid` fails, `journalctl -u camera-stream` shows its stderr. Confirm
 
 ## Where to add your custom action
 
-The maze-game API routes live in `src/routes.cpp` and `src/MinitelController.cpp`.
+The maze-game API routes live in `server/src/routes.cpp` and
+`server/src/MinitelController.cpp`.
 `routes.cpp` has a pre-routing handler that bumps an in-memory counter exposed
 at `/api/status` for every API request. Add GPIO control, webhook calls,
 database writes, etc. there or in a dedicated controller method.

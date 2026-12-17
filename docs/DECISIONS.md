@@ -26,3 +26,12 @@ when a task made none.
   and no duplicated copy - rejected: editing both HTML files by hand (drifts),
   a Python/Node build step generating static HTML (new tooling and deploy
   step; can be added later if no-JS/SEO matters).
+- 2026-12-17 - Organise the repository by service folder: `web/` for the
+  static site and `server/` for the C++ API/Minitel service plus the camera
+  bridge; shared `docs/`, `systemd/` and `.opencode/` stay at the root and a
+  root `Makefile` runs both gates - keeps each deployable unit's files
+  together and makes the service boundaries visible - rejected: a separate
+  `api/` folder (the API and Minitel hardware are one C++ process with shared
+  session state, splitting would need a real service split), and separate
+  camera/ folder (bridge script and its unit are small and live with server
+  assets; can move later if it grows).

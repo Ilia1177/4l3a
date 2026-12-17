@@ -7,9 +7,9 @@ import {
 	previewBody,
 	previewColumnCount,
 	validateArticle,
-} from "../../public/articles.mjs";
+} from "../../articles.mjs";
 
-const ARTICLES_DIR = new URL("../../public/articles/", import.meta.url);
+const ARTICLES_DIR = new URL("../../articles/", import.meta.url);
 
 function loadAllArticles() {
 	const files = readdirSync(ARTICLES_DIR).filter((name) =>

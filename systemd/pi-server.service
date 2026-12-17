@@ -5,8 +5,8 @@ After=network.target
 [Service]
 Type=simple
 User=ilia
-WorkingDirectory=/home/ilia/4l3a/build
-ExecStart=/home/ilia/4l3a/build/server
+WorkingDirectory=/home/ilia/4l3a/server/build
+ExecStart=/home/ilia/4l3a/server/build/server
 Restart=on-failure
 RestartSec=3
 TimeoutStopSec=10

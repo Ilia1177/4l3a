@@ -1,21 +1,22 @@
 # Progress (update at end of every session)
 
 ## Current state
-- Repository workflow and project rules live in `AGENTS.md`; the project
-  files sit directly at the repository root (flattened from `pi-server/` on
-  2026-12-16).
+- Repository workflow and project rules live in `AGENTS.md`; services live in
+  `web/` (static site) and `server/` (C++ API + Minitel + camera bridge),
+  split out of the root layout on 2026-12-17.
 - `app_core`, `server`, and `app_tests` CMake targets build with C++20 and
   warnings-as-errors.
 - GoogleTest/CTest is wired; 36 backend tests cover SessionManager,
   WordSanitizer, MazeCode, and MinitelController (with FakeMaze).
-- Frontend helpers live in `public/session-utils.mjs` and
-  `public/articles.mjs`; 13 Node tests cover them and the article JSON files.
-- `src/minitel/Minitel1B_Hard.{h,cpp}` is treated as vendored: it is built into
-  `minitel_platform` but excluded from project format/lint checks.
-- `make check` runs format checks, clang-tidy, build, backend tests, frontend
-  tests, and ASan/UBSan tests.
-- Camera bridge (`scripts/camera_stream.py` + `systemd/camera-stream.service`)
-  is operational on the Pi. On 2026-11-03 all three endpoints were verified
+- Frontend helpers live in `web/session-utils.mjs` and `web/articles.mjs`;
+  13 Node tests in `web/tests/frontend/` cover them and the article JSON files.
+- `server/src/minitel/Minitel1B_Hard.{h,cpp}` is treated as vendored: it is
+  built into `minitel_platform` but excluded from project format/lint checks.
+- `make check` at the root runs the `server/` gate (format, clang-tidy, build,
+  backend tests, ASan/UBSan) and the `web/` gate (Biome, Node tests).
+- Camera bridge (`server/scripts/camera_stream.py` +
+  `systemd/camera-stream.service`) is operational on the Pi. On 2026-11-03 all
+  three endpoints were verified
   read-only through Caddy at `https://4l3a.hazardous-editorial.net:30777`:
   `/camera/state` returned `"online": true` (640x480, 12 fps), `/camera/snapshot`
   returned a 35 KB 640x480 JPEG, and `/camera/stream` delivered ~46 frames
@@ -62,10 +63,10 @@
   Existing features predate the spec and have no written requirements.
 - `docs/DECISIONS.md` records the website/game service split and the
   single-JSON article content source (2026-12-16).
-- Article content lives in `public/articles/<slug>.json` and is rendered into
-  both the article pages and the front-page cards by `public/articles.mjs`
-  (entry scripts `article-page.js` and `front-page.js`). Frontend Node tests
-  include article validation/preview tests.
+- Article content lives in `web/articles/<slug>.json` and is rendered into
+  both the article pages and the front-page cards by `web/articles.mjs`
+  (entry scripts `web/article-page.js` and `web/front-page.js`). Frontend Node
+  tests include article validation/preview tests.
 - Session 2026-12-14 (camera 1080p): the updated `camera-stream.service` was
   already installed in `/etc/systemd/system`, byte-identical to the repo copy,
   and the live service had been running 1920x1080 @ 10 fps, quality 80 since
@@ -145,21 +146,29 @@
   preview has 1 or 2 paragraphs; 3+ keeps the existing 3-column layout
   (responsive rules still reduce it on narrow screens). Previously
   `previewParagraphs: 1` still flowed one paragraph through three columns.
+- Session 2026-12-17 (service folders): the root was reorganised into one
+  folder per service: `web/` holds the static site (pages, article JSON, JS,
+  CSS, images, frontend tests) and `server/` holds the C++ API, Minitel code
+  and camera bridge (`src/`, `inc/`, `tests/`, `scripts/`, `cmake/`,
+  `third_party/`, build files and C++ tool configs). A root `Makefile`
+  delegates `make check` to `server/` and `web/`; `docs/`, `systemd/` and
+  `.opencode/` stay shared at the root. Caddy root and systemd paths now point
+  at `/home/ilia/4l3a/web` and `/home/ilia/4l3a/server/build`.
 
 ## In progress
 - (none)
 
 ## Next steps (ordered; take the first one)
-1. Deploy the flattened layout on the Pi (needs sudo): pull the repo at
+1. Deploy the service-folder layout on the Pi (needs sudo): pull the repo at
    `/home/ilia/4l3a`, copy `systemd/Caddyfile` to `/etc/caddy/Caddyfile`
-   (updating `root` to `/home/ilia/4l3a/public`), copy the two units
+   (its `root` is now `/home/ilia/4l3a/web`), copy the two units
    (`pi-server.service`, `camera-stream.service`) to `/etc/systemd/system/`
-   for the new `/home/ilia/4l3a` paths, `sudo systemctl daemon-reload`,
-   configure and build a fresh ilia-owned `/home/ilia/4l3a/build` as `ilia`,
-   then reload Caddy and restart both services.
+   for the new `/home/ilia/4l3a/server` paths, `sudo systemctl daemon-reload`,
+   configure and build a fresh ilia-owned `/home/ilia/4l3a/server/build` as
+   `ilia`, then reload Caddy and restart both services.
 2. Clean up the leftover root-owned tree: `sudo rm -rf
    /home/ilia/pi-server-build.root`.
-3. Add a watchdog to `scripts/camera_stream.py`: if no frame arrives for a few
+3. Add a watchdog to `server/scripts/camera_stream.py`: if no frame arrives for a few
    seconds while `rpicam-vid` is running, kill and restart it, so the bridge
    recovers from the hang seen on 2026-11-13 and again on 2026-12-14 instead of
    needing `systemctl restart camera-stream`. Cover it with a test.
@@ -192,10 +201,11 @@
   (`brew --prefix llvm`). If neither is available, install it or pass an
   explicit `CLANG_TIDY=/path/to/clang-tidy`; the gate fails with an explicit
   message instead of silently skipping the lint.
-- The Pi build tree `/home/ilia/4l3a/build` must stay owned by
+- The Pi build tree `/home/ilia/4l3a/server/build` must stay owned by
   `ilia`: configure and build as `ilia`, never with `sudo`. A root-owned tree
   cannot be rebuilt or extended by the service user and broke the site on
   2026-12-16.
 
 ## How to build / run
-- `make build`, `make test`, `make test-frontend`, `make check`
+- Root `Makefile`: `make build`, `make test`, `make test-frontend`, `make check`
+  (delegates to `server/` and `web/`).
