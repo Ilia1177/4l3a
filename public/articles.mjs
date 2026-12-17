@@ -10,6 +10,11 @@ export function previewBody(article, limit = article?.previewParagraphs) {
 	return Array.isArray(article?.body) ? article.body.slice(0, count) : [];
 }
 
+export function previewColumnCount(article) {
+	const count = previewBody(article).length;
+	return Math.max(1, Math.min(count, 3));
+}
+
 export function validateArticle(article) {
 	if (article === null || typeof article !== "object") {
 		throw new Error("Article must be an object");
@@ -214,6 +219,7 @@ export function hydrateStoryCard(card, article) {
 	const body = card.querySelector(".story__body");
 	if (body) {
 		fillBody(body, previewBody(article));
+		body.dataset.previewColumns = String(previewColumnCount(article));
 	}
 	for (const link of card.querySelectorAll(".story__more")) {
 		link.href = articleUrl;

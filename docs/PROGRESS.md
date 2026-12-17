@@ -139,6 +139,12 @@
   intro in `body` (used for the front-page preview) plus four workshop
   sections while keeping its `figure`. The other article pages have the empty
   `.article__sections` container ready for future sections.
+- Session 2026-12-17 (preview columns): the front-page lead body now sets
+  `data-preview-columns` from the preview paragraph count (`articles.mjs`
+  `previewColumnCount`), and CSS collapses it to 1 or 2 columns when the
+  preview has 1 or 2 paragraphs; 3+ keeps the existing 3-column layout
+  (responsive rules still reduce it on narrow screens). Previously
+  `previewParagraphs: 1` still flowed one paragraph through three columns.
 
 ## In progress
 - (none)

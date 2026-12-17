@@ -322,6 +322,17 @@ img {
 	column-rule: var(--rule-hair) solid var(--rule);
 }
 
+@media (min-width: 861px) {
+	.story--lead .story__body[data-preview-columns="1"] {
+		columns: 1;
+		column-rule: 0;
+	}
+
+	.story--lead .story__body[data-preview-columns="2"] {
+		columns: 2;
+	}
+}
+
 .article__body > p:first-child::first-letter,
 .story--lead .story__body > p:first-child::first-letter {
 	float: left;

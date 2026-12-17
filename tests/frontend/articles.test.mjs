@@ -5,6 +5,7 @@ import test from "node:test";
 import {
 	articleJsonUrl,
 	previewBody,
+	previewColumnCount,
 	validateArticle,
 } from "../../public/articles.mjs";
 
@@ -50,6 +51,29 @@ test("previewBody honors an explicit limit", () => {
 test("previewBody returns an empty list without a body", () => {
 	assert.deepEqual(previewBody({}), []);
 	assert.deepEqual(previewBody(null), []);
+});
+
+test("previewColumnCount follows the number of preview paragraphs", () => {
+	assert.equal(previewColumnCount({ body: ["one"], previewParagraphs: 1 }), 1);
+	assert.equal(
+		previewColumnCount({ body: ["one", "two"], previewParagraphs: 2 }),
+		2,
+	);
+	assert.equal(
+		previewColumnCount({
+			body: ["one", "two", "three", "four"],
+			previewParagraphs: 3,
+		}),
+		3,
+	);
+	assert.equal(
+		previewColumnCount({
+			body: ["one", "two", "three", "four"],
+			previewParagraphs: 4,
+		}),
+		3,
+	);
+	assert.equal(previewColumnCount({}), 1);
 });
 
 test("validateArticle rejects missing fields and bad bodies", () => {
