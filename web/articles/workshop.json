@@ -5,7 +5,7 @@
 	"deck": "The doors of the Hazardous Labotory open to anyone with a steady hand and a valid passcode.",
 	"byline": "By the editorial desk",
 	"date": "November 9, 2026",
-	"previewParagraphs": 3,
+	"previewParagraphs": 1,
 	"figure": {
 		"src": "/img/workshop1.jpg",
 		"width": 1600,
@@ -14,24 +14,24 @@
 		"caption": "Inside the workshop terminal — ribbon cable, video chip, drive motor."
 	},
 	"body": [
-		"Four workshops share one room: a typewriter bench, a printing corner, a camera in the corner and a table set for each session."
+		"Nous proposons une série d’ateliers d’initiation et d’expérimentation autour de la création graphique, de l’impression et des pratiques numériques. L’occasion de découvrir de nouvelles techniques, de manipuler, de détourner des outils et d’explorer différentes façons de créer des images et des objets. De la risographie à la programmation graphique, en passant par l’électronique et les techniques d’impression, chaque atelier est pensé comme un espace de découverte, de recherche et de création collective. Aucun besoin d’être expert : les propositions s’adaptent aux envies et au niveau de chacun·e. Venez expérimenter, apprendre en faisant, partager vos idées et surtout… créer autrement !"
 	],
 	"sections": [
 		{
-			"title": "The typewriter bench",
-			"description": "Inside the workshop, a row of typewriters waits under a single white lamp. Every visitor is handed a sheet of paper, a numbered passcode and a short list of instructions that nobody has ever managed to follow in order."
+			"title": "Glitch the poster",
+			"description": "Réalisation de visuel avec des outils de dévelloppement informatique basiques (p5.js). Vous découvrirez les bases des technologies du web (javascript, html et css) et apprendrez à écrire des scripts graphique. Tous niveaux acceptés ! En fonction du niveau des participants, des challenges sont proposé à chacuns. Un ordinateur est recommandé (nous pourrons peut etre vous en preter un - contactez nous !). Tarifs SOCIALES & SOLIDAIRES - 4h - Tous public"
 		},
 		{
-			"title": "The printing corner",
-			"description": "The room is quiet except for the tick of the printer and the low hum of the camera in the corner. Work is done slowly, by hand, and mistakes are kept on the page instead of being corrected."
+			"title": "Sculpture machine",
+			"description": "Création de petites sculptures éléctronique - plusieurs projets sont proposé (en fonction du niveau de chacuns) avec du matériel à disposition : construction d’instruments sonores, jeux de lumiere...  Nous verrons ensemble les bases de l’éléctronique et la fonctions des différents composants. Contactez nous pour plus de détails. Le prix du stage comprends un set d’élément éléctronique pour debuter."
 		},
 		{
-			"title": "The hourly sessions",
-			"description": "Sessions begin on the hour. Latecomers are admitted, but their names are printed in the small type at the bottom of the edition."
+			"title": "Colors division",
+			"description": "Apprenez à préparer vos fichiers pour l’impression en tons direct.  Vous apprendrez, ou perfectionnerez vos abilités sur les outils numêrique. Nous aborderons les notions d’impositions egalement. Nous feront des essais d’impression en riso d’apres votre travail.  Tarifs SOCIALES & SOLIDAIRE - 4h - à partir de 15 ans"
 		},
 		{
-			"title": "The table",
-			"description": "Bring nothing. Everything needed is already on the table: a passcode, a sheet of paper, and enough time to fill it."
+			"title": "Riso CRASH",
+			"description": "Venez découvrir et experimenter l’impression en risographie, tous simplement! Nous travaillerons avec des techniques de création manuelles et fabriquerons des objets imprimées collectif ou individuel: fanzines, affiches, autocollants... Ce stage vous permettra de comprendre le procedé de la risographie et de l’impression en couche"
 		}
 	]
 }
